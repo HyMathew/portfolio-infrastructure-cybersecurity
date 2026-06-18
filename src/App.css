@@ -151,7 +151,7 @@ a {
 
 .hero {
   min-height: 820px;
-  padding: 138px 32px 76px;
+  padding: 126px 32px 70px;
 }
 
 .hero::before,
@@ -185,8 +185,8 @@ a {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(460px, 560px);
-  gap: 72px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(500px, 590px);
+  gap: 64px;
   align-items: center;
 }
 
@@ -211,7 +211,7 @@ a {
   max-width: 790px;
   margin-top: 18px;
   color: #dffbff;
-  font-size: 38px;
+  font-size: 42px;
   line-height: 1.12;
 }
 
@@ -273,6 +273,7 @@ a {
 
 .hero-panel {
   padding: 22px;
+  transform: translateY(6px);
 }
 
 .panel-topline {
@@ -412,19 +413,34 @@ a {
   margin: 18px 0 24px;
 }
 
-.proof-chain span {
-  min-height: 54px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+.proof-chain a {
+  min-height: 72px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
   padding: 0 10px;
   text-align: center;
   border: 1px solid rgba(34, 211, 238, 0.18);
   border-radius: 8px;
   color: rgba(215, 222, 232, 0.78);
   background: rgba(34, 211, 238, 0.07);
+}
+
+.proof-chain span {
+  color: var(--signal-cyan);
+  font-family: var(--font-mono);
   font-size: 13px;
+  text-transform: uppercase;
+}
+
+.proof-chain strong {
+  color: #f4f8fb;
   font-weight: 720;
+}
+
+.proof-chain small {
+  color: rgba(215, 222, 232, 0.68);
+  font-size: 12px;
 }
 
 .hero-panel dl,
@@ -646,6 +662,36 @@ a {
   gap: 1px;
   border: 1px solid rgba(215, 222, 232, 0.1);
   background: rgba(215, 222, 232, 0.1);
+}
+
+.flagship-visual {
+  display: grid;
+  gap: 14px;
+}
+
+.flagship-visual .diagram {
+  margin: 0;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+}
+
+.flagship-proof-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.flagship-proof-rail span {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(34, 211, 238, 0.16);
+  border-radius: 8px;
+  color: rgba(215, 222, 232, 0.78);
+  background: rgba(34, 211, 238, 0.07);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
 }
 
 .dossier-flow article {
@@ -934,6 +980,22 @@ a {
   line-height: 1.65;
 }
 
+.project-proof .diagram {
+  min-height: 176px;
+  margin: 20px 0 0;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+}
+
+.project-proof .diagram-grid {
+  inset: 22px;
+  gap: 8px;
+}
+
+.project-proof .diagram-grid span {
+  min-height: 42px;
+  font-size: 10px;
+}
+
 .recruiter-read {
   background: #e8f0f4;
 }
@@ -1194,12 +1256,26 @@ a {
   .hero,
   .project-hero {
     min-height: auto;
-    padding: 106px 14px 56px;
+    padding: 86px 14px 52px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .hero-panel {
+    order: -1;
+    padding: 14px;
+    transform: none;
+  }
+
+  .panel-topline {
+    font-size: 10px;
   }
 
   .hero h1,
   .project-hero h1 {
-    font-size: 42px;
+    font-size: 38px;
     line-height: 1.08;
   }
 
@@ -1216,25 +1292,55 @@ a {
 
   .hero-actions {
     display: grid;
+    margin-top: 24px;
   }
 
   .signal-map {
-    min-height: 260px;
+    min-height: 188px;
+    margin: 12px 0 10px;
   }
 
   .map-node {
-    width: 116px;
-    min-height: 66px;
-    padding: 11px;
+    width: 104px;
+    min-height: 58px;
+    padding: 9px;
   }
 
   .map-node strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .map-node small,
   .map-check {
-    font-size: 10px;
+    font-size: 9px;
+  }
+
+  .map-check {
+    padding: 6px 7px;
+  }
+
+  .proof-chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 10px 0 0;
+  }
+
+  .proof-chain a {
+    min-height: 58px;
+    padding: 7px 4px;
+  }
+
+  .proof-chain span {
+    font-size: 9px;
+  }
+
+  .proof-chain strong {
+    font-size: 11px;
+  }
+
+  .proof-chain small,
+  .hero-panel dl {
+    display: none;
   }
 
   .proof-chain,
@@ -1276,6 +1382,10 @@ a {
 
   .diagram {
     margin: 14px;
+  }
+
+  .flagship-proof-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .diagram-grid {

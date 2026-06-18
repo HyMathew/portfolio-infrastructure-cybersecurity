@@ -16,6 +16,7 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import './App.css'
 import {
   alternanceFrame,
+  atlasSignals,
   experiences,
   fieldNotes,
   getProjectBySlug,
@@ -138,13 +139,13 @@ function Hero() {
       <div className="hero-bg" aria-hidden="true" />
       <div className="section-inner hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Architecture Evidence Atlas / alternance septembre 2026</p>
+          <p className="eyebrow">Atlas First / alternance septembre 2026</p>
           <h1>
-            Mathieu Kuhnapfel <span>Infrastructure, sécurité opérationnelle, preuves lisibles.</span>
+            Mathieu Kuhnapfel <span>Concevoir. Isoler. Exploiter.</span>
           </h1>
           <p className="hero-lead">
-            Je recherche une alternance cybersécurité / infrastructure. Mon axe : comprendre les flux, sécuriser les
-            zones, documenter le run et garder une trace exploitable des décisions.
+            Je recherche une alternance cybersécurité / infrastructure. Mon axe : transformer des projets en preuves
+            lisibles d’architecture, de sécurité opérationnelle et de run documenté.
           </p>
           <div className="hero-actions">
             <a className="primary-action" href={`mailto:${profile.email}`}>
@@ -163,13 +164,17 @@ function Hero() {
         </div>
         <aside className="hero-panel" aria-label="Carte de preuves recruteur">
           <div className="panel-topline">
-            <span>Atlas de preuves</span>
-            <strong>Public</strong>
+            <span>Mini-atlas opérationnel</span>
+            <strong>3 preuves</strong>
           </div>
           <AtlasMap />
-          <div className="proof-chain" aria-hidden="true">
-            {['SI complet', 'Flux contrôlés', 'Run documenté', 'Isolation testée', 'Produit repris', 'Limites honnêtes'].map((step) => (
-              <span key={step}>{step}</span>
+          <div className="proof-chain">
+            {atlasSignals.map((signal) => (
+              <a key={signal.arc} href={signal.href}>
+                <span>{signal.arc}</span>
+                <strong>{signal.proof}</strong>
+                <small>{signal.project}</small>
+              </a>
             ))}
           </div>
           <dl>
@@ -183,7 +188,7 @@ function Hero() {
             </div>
             <div>
               <dt>Preuves</dt>
-              <dd>SI complet, segmentation, sauvegardes, audit, produit livré</dd>
+              <dd>Gaston, Cisco, FitPick reliés par décisions, validation et livrables</dd>
             </div>
           </dl>
         </aside>
@@ -212,9 +217,9 @@ function AtlasMap() {
         <strong>FitPick</strong>
         <small>produit repris</small>
       </span>
-      <span className="map-check check-one">documentation</span>
-      <span className="map-check check-two">PRA / supervision</span>
-      <span className="map-check check-three">audit / validation</span>
+      <span className="map-check check-one">concevoir</span>
+      <span className="map-check check-two">exploiter</span>
+      <span className="map-check check-three">isoler</span>
     </div>
   )
 }
@@ -312,14 +317,22 @@ function Flagship() {
             <ArrowRight size={18} />
           </a>
         </div>
-        <div className="dossier-flow" aria-label="Lecture opérationnelle du projet phare">
-          {steps.map(([label, text], index) => (
-            <article key={label}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <strong>{label}</strong>
-              <p>{text}</p>
-            </article>
-          ))}
+        <div className="flagship-visual" aria-label="Atlas opérationnel du projet phare">
+          <OperationalDiagram project={project} compact />
+          <div className="flagship-proof-rail">
+            {project.proofPoints.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          <div className="dossier-flow" aria-label="Lecture opérationnelle du projet phare">
+            {steps.map(([label, text], index) => (
+              <article key={label}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{label}</strong>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -540,6 +553,7 @@ function ProjectDetail({ project }: { project: Project }) {
             <span>{project.resultLabel}</span>
             <strong>{project.resultText}</strong>
             <p>{project.deliverable}</p>
+            <OperationalDiagram project={project} compact />
           </aside>
         </div>
       </section>

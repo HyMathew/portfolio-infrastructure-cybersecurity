@@ -110,6 +110,30 @@ export const proofTypeLabels: Record<ProofType, string> = {
   devsecops: 'DevSecOps',
 }
 
+export const atlasSignals = [
+  {
+    arc: 'concevoir',
+    project: 'Gaston',
+    proof: 'SI complet',
+    detail: 'architecture, run, continuité',
+    href: '/projets/saveurs-gaston',
+  },
+  {
+    arc: 'isoler',
+    project: 'Cisco',
+    proof: 'Isolation validée',
+    detail: 'VLAN, ACL, audit réseau',
+    href: '/projets/cisco-multivlan',
+  },
+  {
+    arc: 'exploiter',
+    project: 'FitPick',
+    proof: 'Produit repris',
+    detail: 'livraison, CI/CD, relais',
+    href: '/projets/fitpick',
+  },
+] as const
+
 export const proofs: Proof[] = [
   {
     id: 'gaston-si',
