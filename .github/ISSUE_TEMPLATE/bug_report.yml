@@ -1,0 +1,26 @@
+name: Bug report
+description: Signaler un problème sur le portfolio
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Décrivez le problème observé.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page concernée
+      placeholder: /
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur
+      placeholder: Firefox, Chrome, Edge...
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportement attendu

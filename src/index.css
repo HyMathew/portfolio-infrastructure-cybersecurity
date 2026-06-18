@@ -1,0 +1,58 @@
+:root {
+  --core-black: #05070a;
+  --graphite: #111820;
+  --graphite-2: #16212b;
+  --slate-line: #263341;
+  --signal-cyan: #22d3ee;
+  --soft-cyan: #7dd3fc;
+  --nickel: #d7dee8;
+  --muted: #8b98a8;
+  --amber: #f59e0b;
+  --paper: #eef3f7;
+  --paper-line: #c9d4df;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter Variable', Inter, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--font-body);
+  color: var(--nickel);
+  background: var(--core-black);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 14% 10%, rgba(34, 211, 238, 0.12), transparent 34%),
+    linear-gradient(180deg, #05070a 0%, #0a0f14 48%, #05070a 100%);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
